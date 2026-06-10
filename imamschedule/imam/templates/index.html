@@ -1,0 +1,181 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Imam Schedule - Home</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+    background: url("{% static 'masjidputra.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background: rgba(51, 50, 50, 0.6); /* translucent white */
+    z-index: -1;
+}
+
+
+        header {
+            background-color: #5a4e4e;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .logo img {
+            width: 110px;
+            height: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            margin: 30px 0 20px;
+            font-size: 28px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #b19a9a;
+            color: #fff;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        td {
+            font-size: 14px;
+            color: #444;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .button-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .button-section a {
+            padding: 12px 25px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            border-radius: 8px;
+            margin: 0 10px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back {
+            background-color: #7c6b57;
+        }
+
+        .btn-back:hover {
+            background-color: #a0896e;
+        }
+
+        .btn-book {
+            background-color: #b19a9a;
+        }
+
+        .btn-book:hover {
+            background-color: #867649;
+        }
+
+        @media (max-width: 600px) {
+            th, td {
+                font-size: 13px;
+                padding: 10px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            .button-section a {
+                margin: 8px 5px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="{% static 'waqtu-logo.png' %}" alt="Waqtu Logo">
+        </div>
+    </header>
+
+    <h2>Imam Schedule</h2>
+
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Prayer</th>
+                <th>Imam</th>
+            </tr>
+            {% for schedule in schedules %}
+            <tr>
+                <td>{{ schedule.date }}</td>
+                <td>{{ schedule.prayer }}</td>
+                <td>{{ schedule.imam.user.first_name }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">No schedules available.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="button-section">
+        <a href="{% url 'login' %}" class="btn-back">← Back to Login</a>
+        <a href="" class="btn-book">Book Status</a>
+        <a href="{% url 'bookform' %}" class="btn-book">Book Slot</a>
+    </div>
+</body>
+</html>

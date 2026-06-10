@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Profile</title>
+    <style>
+        body {
+            font-family: Arial; background-color: #f7f7f7; padding: 0px; margin:0px;
+        }
+        header {
+            background-color: #5a4e4e;
+            padding: 15px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .logo img {
+            width: 100px; 
+            height: auto;
+        }
+.back-button {
+            position: absolute;
+            left: 20px;
+            display: flex;
+            align-items:center;
+        }
+
+        .back-button a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            background-color: #a49292;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .back-button a:hover {
+            background-color: #8b7b7b;
+        }
+        .back-button img.back-icon {
+            width: 30px; /* adjust size as needed */
+            height: 30px;
+            margin-right: 5px;
+        }
+
+        h2 { text-align: center; color: #5a4e4e; }
+        .profile-container {
+            max-width: 500px; margin: 30px auto; background: #fff;
+            padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #ccc;
+        }
+        label { font-weight: bold; display: block; margin-top: 10px; }
+        input, textarea {
+            width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px;
+        }
+        .btn {
+            display: inline-block; padding: 10px 20px; margin-top: 20px;
+            background-color: #5a4e4e; color: #fff; border: none; border-radius: 5px; cursor: pointer;
+        }
+        .btn:hover { background-color: #7a6b6b; }
+    </style>
+    <script>
+        function enableEdit() {
+            document.getElementById('id_phone_number').disabled = false;
+            document.getElementById('id_address').disabled = false;
+            document.getElementById('saveBtn').style.display = 'inline-block';
+            document.getElementById('editBtn').style.display = 'none';
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="back-button">
+        <a href="{% url 'imamhomepage' %}">
+            <img src="{% static 'back-button.png' %}" alt="Back" class="back-icon">
+        </a>
+    </div>
+        <div class="logo">
+        <img src="{% static 'waqtu-logo.png' %}" alt="Logo">
+    </div>
+    </header>
+    <h2>Imam Profile</h2>
+    <div class="profile-container">
+        <form method="POST">
+            {% csrf_token %}
+            <label>Name:</label>
+            <input type="text" value="{{ imam.user.first_name }}" disabled>
+
+            <label>Username:</label>
+            <input type="text" value="{{ imam.user.username }}" disabled>
+
+            <label>Phone Number:</label>
+            {{ form.phone_number }}
+
+            <label>Address:</label>
+            {{ form.address }}
+
+            <button type="button" class="btn" id="editBtn" onclick="enableEdit()">Edit</button>
+            <button type="submit" class="btn" id="saveBtn" style="display:none;">Save</button>
+        </form>
+    </div>
+</body>
+</html>

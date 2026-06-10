@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Destinations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 0;
+            margin: 0; /* Remove default margin */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Ensures the body takes at least the full viewport height */
+        }
+
+        header {
+            background-color: #4682b4;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%; /* Ensures the header spans the full width */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional: adds shadow for a visual effect */
+            position: relative; /* Changed to relative to allow scrolling */
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header nav ul {
+            list-style-type: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        header nav ul li {
+            margin-right: 20px;
+        }
+
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        h1 {
+            color: #333;
+            margin-top: 20px; /* Add margin above the heading */
+            padding-top: 20px; /* Add padding to ensure it doesn't touch the header */
+            text-align: center; /* Center align the heading */
+        }
+
+        .destination-container {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 20px; /* Margin around destination container */
+            justify-content: center; /* Center align the destination cards */
+        }
+
+        .destination {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 10px;
+            flex: 1 1 300px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s; /* Smooth scaling effect */
+        }
+
+        .destination:hover {
+            transform: scale(1.02); /* Scale up on hover */
+        }
+
+        .destination h2 {
+            margin-top: 0;
+        }
+
+        .destination p {
+            margin: 10px 0;
+        }
+
+        footer {
+            background-color: midnightblue;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: auto; /* Pushes the footer to the bottom */
+            width: 100%; /* Ensures the footer spans the full width */
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* Responsive design for smaller screens */
+        @media (max-width: 1000px) {
+            .destination-container {
+                flex-direction: column; /* Stack cards on smaller screens */
+                align-items: center; /* Center cards */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h2>Go Pahang!</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'tours' %}">Tours</a></li>
+                <li><a href="{% url 'signup' %}">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <h1>Available Destinations</h1>
+
+    <div class="destination-container">
+        {% for destination in destinations %}
+            <div class="destination">
+                <h2><a href="{% url 'destination' destination.pk %}">{{ destination.name }}</a></h2>
+                <p><strong>Location:</strong> {{ destination.location }}</p>
+                <p>{{ destination.description }}</p>
+            </div>
+        {% empty %}
+            <p>No destinations found for your search.</p>
+        {% endfor %}
+    </div>
+    
+    <footer>
+        <p>&copy; 2024 Go Pahang! All rights reserved.</p>
+    </footer>
+</body>
+</html>

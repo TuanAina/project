@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Report Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    
+
+header {
+            background-color: #5a4e4e;
+            padding: 15px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .logo img {
+            width: 100px; 
+            height: auto;
+        }
+.back-button {
+            position: absolute;
+            left: 20px;
+            display: flex;
+            align-items:center;
+        }
+
+        .back-button a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            background-color: #a49292;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .back-button a:hover {
+            background-color: #8b7b7b;
+        }
+        .back-button img.back-icon {
+            width: 30px; /* adjust size as needed */
+            height: 30px;
+            margin-right: 5px;
+        }
+    .logo img {
+      width: 100px; 
+      height: auto;
+    }
+    h2 {
+      text-align: center;
+      color: #4b3832;
+      margin-top: 30px;
+      font-size: 30px;
+      font-weight: bold;
+    }
+    h3 {
+      text-align: center;
+      color: #4b3832;
+      font-weight: normal;
+      margin-top: 10px;
+      font-size: 20px;
+    }
+    .list-container {
+      max-width: 500px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+    .list-container ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .list-container li {
+      border-bottom: 1px solid #ddd;
+    }
+    .list-container li a {
+      display: block;
+      padding: 20px 30px;
+      color: #4b3832;
+      text-decoration: none;
+      font-size: 18px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .list-container li a:hover {
+      background-color: #6d5c5c;
+      color: white;
+    }
+    .list-container li:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+        <div class="back-button">
+        <a href="{% url 'adminhomepage' %}">
+            <img src="{% static 'back-button.png' %}" alt="Back" class="back-icon">
+        </a>
+    </div>
+        <div class="logo">
+        <img src="{% static 'waqtu-logo.png' %}" alt="Logo">
+    </div>
+    </header>
+
+  <h2>Report Dashboard</h2>
+  <h3>Which report do you want to generate?</h3>
+
+  <div class="list-container">
+    <ul>
+      <li><a href="{% url 'booking_report' %}">Booking Report</a></li>
+      <li><a href="{% url 'availability_report' %}">Availability Report</a></li>
+      <li><a href="{% url 'leave_request_report' %}">Leave Request Report</a></li>
+    </ul>
+  </div>
+</body>
+</html>

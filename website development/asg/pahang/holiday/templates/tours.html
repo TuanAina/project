@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Destinations</title>
+    <style>
+        html, body {
+            height: 100%; /* Make the height of html and body 100% of the viewport */
+            margin: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            background-color: #f8f8f8;
+        }
+
+        header {
+            background-color: #4682b4;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header nav ul {
+            list-style-type: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        header nav ul li {
+            margin-right: 20px;
+        }
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+        .container {
+            padding: 20px;
+            text-align: center;
+            flex: 1; /* Make the container take up available space */
+        }
+
+        .search-container {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-container input[type="text"] {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px 0 0 5px;
+            width: 300px;
+        }
+
+        .search-container button {
+            padding: 10px 20px;
+            background-color: midnightblue;
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .search-container button:hover {
+            background-color: grey;
+        }
+
+        table {
+            font-family: arial, sans-serif;
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px; /* Add space below the table */
+        }
+
+        td, th {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #dddddd;
+        }
+
+        .button-container {
+            margin: 20px 0; /* Add some margin above and below the button */
+        }
+
+        .button-container button {
+            background-color: midnightblue; /* Set the default button color */
+            color: white; /* Set text color */
+            border: none; /* Remove border */
+            padding: 10px 20px; /* Button padding */
+            cursor: pointer; /* Pointer cursor on hover */
+            font-size: 16px; /* Font size */
+            border-radius: 5px; /* Rounded corners */
+            transition: background-color 0.3s; /* Transition effect */
+        }
+
+        .button-container button:hover {
+            background-color: grey; /* Change color on hover */
+        }
+
+        footer {
+            background-color: midnightblue;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: auto; /* Pushes the footer to the bottom */
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* Responsive design for smaller screens */
+        @media (max-width: 1000px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr); /* 2 columns on medium screens */
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid-container {
+                grid-template-columns: 1fr; /* 1 column on small screens */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <h2>Go Pahang!</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{%url 'index'%}">Home</a></li>
+                <li><a href="{%url 'tourstaff'%}">Tours</a></li>
+                <li><a href="{%url 'signup'%}">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h2>Adventure with Us!</h2>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <form method="GET" action="{% url 'search_destinations' %}">
+                <input type="text" name="q" id="searchInput" placeholder="Search for destinations..." required>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <table>
+            <tr>
+                <th>Tour ID</th>
+                <th>Destination ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Description</th>
+            </tr>
+            {% for tour in tours %}
+            <tr>
+                <td>{{ tour.tour_id }}</td>
+                <td>{{ tour.destination_id }}</td>
+                <td>{{ tour.name }}</td>
+                <td>{{ tour.price }}</td>
+                <td>{{ tour.start_date }}</td>
+                <td>{{ tour.end_date }}</td>
+                <td>{{ tour.description }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <!-- Button under the table -->
+        <div class="button-container">
+            <button><a href="{% url 'booking' %}" style="color: white;" class="button1">Booking Now!</a></button>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Go Pahang! All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

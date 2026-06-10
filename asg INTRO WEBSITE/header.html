@@ -1,0 +1,477 @@
+<html>
+<head>
+  <title>LuxEats Catering</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <style type="text/css">
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Quicksand:wght@400;700&display=swap');
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: whitesmoke;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Header and Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px 10%;
+      background-color: #E4E2DD;
+    }
+
+    .logo {
+      cursor: pointer;
+      height: 50px;
+      width: auto;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li {
+      display: inline-block;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: black;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: dimgray;
+    }
+
+    button {
+      padding: 9px 25px;
+      background-color: tan;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: saddlebrown;
+    }
+
+    /* Wrapper Section */
+    .wrapper {
+      width: 100%;
+      height: 500px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 50px;
+    }
+
+    .wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .content {
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      position: absolute;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      opacity: 0;
+      transition: opacity 0.6s;
+    }
+
+    .content:hover {
+      opacity: 1;
+    }
+
+    .content h1 {
+      font-size: 45px;
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    .content p {
+      font-size: 19px;
+      color: navajowhite;
+    }
+
+    .content > * {
+      transform: translateY(25px);
+      transition: transform 0.6s;
+    }
+
+    .content:hover > * {
+      transform: translateY(0px);
+    }
+
+    /* Features Section */
+    .features {
+      display: flex;
+      justify-content: space-around;
+      padding: 50px 10%;
+      background-color: white;
+    }
+
+    .feature-item {
+      background-color: white;
+      border: 2px solid tan;
+      border-radius: 10px;
+      text-align: center;
+      padding: 20px;
+      width: 30%;
+      color: saddlebrown;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .feature-item:hover{
+        transform: scale(1.10);
+    }
+
+    .feature-item img {
+      width: 90px;
+      height: auto;
+      margin-bottom: 15px;
+    }
+
+    .feature-item h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .feature-item p {
+      font-size: 16px;
+      color: #555;
+    }
+
+    .feature-item .step-number {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: tan;
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 auto 15px;
+    }
+
+    /* Slider Section */
+    .slider-wrapper {
+      position: relative;
+      max-width: 48rem;
+      margin: 2rem auto;
+    }
+
+    .slider {
+      display: flex;
+      aspect-ratio: 16 / 9;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      box-shadow: 0 1.5rem 3rem -0.75rem hsla(0, 0%, 0%, 0.25);
+      border-radius: 0.5rem;
+    }
+
+    .slider img {
+      flex: 1 0 100%;
+      scroll-snap-align: start;
+      object-fit: cover;
+    }
+
+    .slider-nav {
+      display: flex;
+      gap: 1rem;
+      position: absolute;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+
+    .slider-nav a {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background-color: beige;
+      opacity: 0.75;
+      transition: opacity 0.25s;
+    }
+
+    .slider-nav a:hover {
+      opacity: 1;
+    }
+
+    /* Card Details */
+    .details {
+      margin: 20px 0;
+      background-color: white;
+      padding: 30px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .details h2 {
+      font-size: 22px;
+      text-transform: uppercase;
+    }
+
+    .details p {
+      font-size: 14px;
+    }
+
+    .details a {
+      text-decoration: none;
+      text-transform: capitalize;
+      color: white;
+      background-color: darkblue;
+      padding: 6px 12px; /* Increased padding for better appearance */
+      display: inline-block;
+      font-size: 14px;
+      border: 1px solid black;
+    }
+
+    .details::before {
+      content: "";
+      width: 5px;
+      height: 100%;
+      background-color: saddlebrown;
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: -1;
+      transition: width 0.6s;
+    }
+
+    .details:hover::before {
+      width: 100%;
+    }
+
+    .details:hover h2 {
+      color: white;
+    }
+    .container1 {
+        max-width: 1170px;
+        margin: auto;
+        padding: 0 15px;
+    }
+    .section-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    .section-header .title {
+        font-size: 35px;
+        font-weight: 600;
+        color: saddlebrown;
+    }
+
+    /* Footer Section */
+    .footer {
+      background-color: #E4E2DD;
+      color: #333;
+      padding: 50px 0;
+      font-family: 'Quicksand', sans-serif;
+      text-align: center;
+    }
+    .footer .container {
+        display: flex;
+        justify-content: center; 
+        flex-wrap: wrap;
+    }
+    .footer-content {
+        display: flex;
+        justify-content: center; 
+        flex-wrap: wrap;
+    }
+    .footer-section {
+        flex: 1;
+        margin: 20px;
+        max-width: 200px; 
+    }
+    .footer-section h2 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+    .footer-section p {
+        font-size: 18px;
+        line-height: 1.8;
+    }
+    .footer-section .contact span {
+        display: block;
+        margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <header>
+    <img src="catering.jpg" alt="Logo" class="logo">
+    <nav>
+      <ul>
+        <li><a href="#" onclick="window.location.href='promotion.html'">Promo</a></li>
+        <li><a href="#" onclick="window.location.href='menu.html'">Menu</a></li>
+        <li><a href="#" onclick="window.location.href='aboutus.html'">About Us</a></li>
+      </ul>
+    </nav>
+    <button onclick="window.location.href='form.html'">Book With Us</button>
+  </header>
+
+  <!-- Main Wrapper Section -->
+  <div class="wrapper">
+    <img src="file:///C:/Users/admin/Documents/SEM%203/ITW/web/wakaka.webp" alt="Background Image">
+    <div class="content">
+      <h1>Muslim Friendly Catering</h1>
+      <p>Discover the perfect dining experience for your event by choosing from our various unique catering styles.</p>
+    </div>
+  </div>
+  <!-- Features Section -->
+  <section class="features">
+    <div class="feature-item">
+      <div class="step-number">1</div>
+      <img src="step11.jpg" alt="Feature 1">
+      <h3>Fill In Your Event Info</h3>
+      <p>Fill in the form below with your contact details and submit it to us.</p>
+    </div>
+    <div class="feature-item">
+      <div class="step-number">2</div>
+      <img src="step2.jpg" alt="Feature 2">
+      <h3>Confirm Your Order</h3>
+      <p>Our Team will call you within 48 hours to discuss your menu choices, answer your queries, and finalize your order.</p>
+    </div>
+    <div class="feature-item">
+      <div class="step-number">3</div>
+      <img src="step4.jpg" alt="Feature 3">
+      <h3>Enjoy Your Event</h3>
+      <p>Our Team ready to serve you!</p>
+    </div>
+  </section>
+
+<!--Slide Image-->
+    <section class="container">
+    <div class="slider-wrapper">
+        <div class="slider">
+            <img id="slide-1" src="file:///C:/Users/admin/Documents/SEM%203/ITW/web/dorang.webp" alt="Slide 1">
+            <img id="slide-2" src="file:///C:/Users/admin/Documents/SEM%203/ITW/web/pibg.webp" alt="Slide 2">
+            <img id="slide-3" src="file:///C:/Users/admin/Documents/SEM%203/ITW/web/india.webp" alt="Slide 3">
+            <img id="slide-4" src="catering-left.jpg" alt="Slide 4">
+        </div>
+        <div class="slider-nav">
+            <a href="#slide-1"></a>
+            <a href="#slide-2"></a>
+            <a href="#slide-3"></a>
+            <a href="#slide-4"></a>
+        </div>
+    </div>
+</section>
+<section class="container">
+    <!-- Existing slider code -->
+</section>
+
+  <!-- Card Details Section -->
+<div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="details">
+          <h2>Feedback</h2>
+          <p>Feedback About Us</p>
+          <a href="#" onclick="window.location.href='review.html'">Read more</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="details">
+          <h2>Promotion</h2>
+          <p>Keep Update About Us</p>
+          <a href="#" onclick="window.location.href='promotion.html'">Read more</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="details">
+          <h2>Trust</h2>
+          <p>Trust and Know about Us more</p>
+          <a href="#" onclick="window.location.href='aboutus.html'">Read more</a>
+        </div>
+      </div>
+    </div>
+</div>
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <div class="contact">
+                    <h2><strong>Contact Us</strong></h2>
+                    <span><i class="fas fa-map-marker-alt"></i>Address: 11-1, Lakeside Wing, Sunsuria Avenue, Persiaran Mahogani, PJU 5, Kota Damansara, 47810 Petaling Jaya, Selangor</span>
+                    <span><i class="fas fa-envelope"></i>email:luxeats@gmail.com</span>
+                    <span><i class="fas fa-envelope"></i>website:www.luxeatscatering.my</span>
+                    <span><i class="fas fa-phone"></i> Phone: +60 199856933</span>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2024 Catering | Designed by TuanAina
+    </div>
+  </footer>
+<!--javascript--->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const slider = document.querySelector('.slider');
+        const slides = document.querySelectorAll('.slider img');
+        let currentIndex = 0;
+        
+        function autoSlide() {
+            currentIndex++;
+            if (currentIndex >= slides.length) {
+                currentIndex = 0;
+            }
+            slider.scrollTo({
+                left: slider.offsetWidth * currentIndex,
+                behavior: 'smooth'
+            });
+        }
+        
+        setInterval(autoSlide, 3000); // Change slide every 3 seconds
+    });
+    /* javascript for footer*/
+    var swiper = new Swiper(".mySwiper", {
+        spaceBetween: 30,
+        centeredSlides: true,
+        autoplay: {
+            delay: 2500,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+        },
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+
+});
+
+</script>
+</body>
+</html>
+

@@ -1,0 +1,203 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Booking Report</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 0px;
+      color: #333;
+    }
+    header {
+            background-color: #5a4e4e;
+            padding: 15px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+   .logo img {
+            width: 100px; 
+            height: auto;
+        }
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 30px;
+      font-size: 2rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+    form {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 800px;
+      margin: 0 auto 30px auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      align-items: center;
+    }
+    form label {
+      flex: 1 1 200px;
+      text-align: left;
+      font-weight: 600;
+      color: #555;
+    }
+    form input[type="date"],
+    form select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+      font-size: 0.95rem;
+    }
+    form button {
+      flex: 1 1 150px;
+      background: #34495e;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    form button:hover {
+      background: #2c3e50;
+    }
+    table {
+      width: 90%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+    th, td {
+      padding: 14px;
+      text-align: center;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    th {
+      background: linear-gradient(90deg, #34495e 0%, #2c3e50 100%);
+      color: white;
+      font-weight: 600;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+    .button-section {
+      text-align: center;
+      margin: 30px auto;
+    }
+    .btn {
+      display: inline-block;
+      background: #34495e;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin: 10px;
+      transition: background 0.3s;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .btn:hover {
+      background: #2c3e50;
+    }
+    .btn-back {
+      background: #a1887f;
+    }
+    .btn-back:hover {
+      background: #8d6e63;
+    }
+    @media(max-width: 768px) {
+      form {
+        flex-direction: column;
+      }
+      form label {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+        <img src="{% static 'waqtu-logo.png' %}" alt="Logo">
+    </div>
+  </header>
+  <h2>Booking Report</h2>
+
+  <form method="get">
+    <label>Start Date:
+      <input type="date" name="start_date" value="{{ request.GET.start_date }}">
+    </label>
+    <label>End Date:
+      <input type="date" name="end_date" value="{{ request.GET.end_date }}">
+    </label>
+    <label>Status:
+      <select name="status">
+        <option value="All" {% if request.GET.status == "All" %}selected{% endif %}>All</option>
+        <option value="Pending" {% if request.GET.status == "Pending" %}selected{% endif %}>Pending</option>
+        <option value="Approved" {% if request.GET.status == "Approved" %}selected{% endif %}>Approved</option>
+        <option value="Rejected" {% if request.GET.status == "Rejected" %}selected{% endif %}>Rejected</option>
+      </select>
+    </label>
+    <button type="submit">Filter</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Booking ID</th>
+        <th>Imam</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Venue</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for booking in bookings %}
+        <tr>
+          <td>{{ booking.booking_id }}</td>
+          <td>{{ booking.imam.user.first_name }}</td>
+          <td>{{ booking.book_date }}</td>
+          <td>{{ booking.book_time }}</td>
+          <td>{{ booking.venue }}</td>
+          <td>{{ booking.status }}</td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="6">No bookings found.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="button-section">
+    <a href="{% url 'export_bookings_excel' %}?start_date={{request.GET.start_date}}&end_date={{request.GET.end_date}}&status={{request.GET.status}}" class="btn">Export Excel</a>
+    <button type="button" onclick="window.print()" class="btn">Print</button>
+  </div>
+
+  <div class="button-section">
+    <a href="{% url 'report_dashboard' %}" class="btn btn-back">Back to Dashboard</a>
+  </div>
+</body>
+</html>

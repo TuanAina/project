@@ -1,0 +1,136 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Imam Availability</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f3f3;
+            padding: 0px;
+            margin:0px;
+        }
+        header {
+            background-color: #5a4e4e;
+            padding: 15px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .logo img {
+            width: 100px; 
+            height: auto;
+        }
+.back-button {
+            position: absolute;
+            left: 20px;
+            display: flex;
+            align-items:center;
+        }
+
+        .back-button a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            background-color: #a49292;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .back-button a:hover {
+            background-color: #8b7b7b;
+        }
+        .back-button img.back-icon {
+            width: 30px; /* adjust size as needed */
+            height: 30px;
+            margin-right: 5px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #5a4e4e;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 80%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #b19a9a;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .btn-back {
+            display: block;
+            width: 150px;
+            margin: 20px auto;
+            padding: 10px;
+            background-color: #5a4e4e;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .btn-back:hover {
+            background-color: #a39090;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="back-button">
+        <a href="{% url 'adminhomepage' %}">
+            <img src="{% static 'back-button.png' %}" alt="Back" class="back-icon">
+        </a>
+    </div>
+        <div class="logo">
+        <img src="{% static 'waqtu-logo.png' %}" alt="Logo">
+    </div>
+    </header>
+    <h2>Imam Availability</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Imam Name</th>
+                <th>Available Days</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for imam, days in availability_data.items %}
+            <tr>
+                <td>{{ imam.user.first_name }}</td>
+                <td>
+                    {% if days %}
+                        {{ days|join:", " }}
+                    {% else %}
+                        Not Available
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No availability records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

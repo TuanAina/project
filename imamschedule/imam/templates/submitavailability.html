@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submit Availability</title>
+    <style>
+        body { font-family: Arial; background-color: #f7f7f7; padding: 0px;margin:0px; }
+        h2 { color: #5a4e4e; text-align: center; }
+        header {
+            background-color: #5a4e4e;
+            padding: 15px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .logo img {
+            width: 100px; 
+            height: auto;
+        }
+.back-button {
+            position: absolute;
+            left: 20px;
+            display: flex;
+            align-items:center;
+        }
+
+        .back-button a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            background-color: #a49292;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .back-button a:hover {
+            background-color: #8b7b7b;
+        }
+        .back-button img.back-icon {
+            width: 30px; /* adjust size as needed */
+            height: 30px;
+            margin-right: 5px;
+        }
+
+        form { max-width: 400px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px #ccc; }
+        .day { margin-bottom: 15px; }
+        button { padding: 10px 20px; background-color: #5a4e4e; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #7a6b6b; }
+        .message { text-align: center; color: green; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="back-button">
+        <a href="{% url 'imamviewschedule' %}">
+            <img src="{% static 'back-button.png' %}" alt="Back" class="back-icon">
+        </a>
+    </div>
+        <div class="logo">
+        <img src="{% static 'waqtu-logo.png' %}" alt="Logo">
+    </div>
+    </header>
+    <h2>Submit Your Availability</h2>
+
+    {% if messages %}
+        <div class="message">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+    <form method="POST">
+        {% csrf_token %}
+        {% for day in days_of_week %}
+            <div class="day">
+                <label>
+                    <input type="checkbox" name="days" value="{{ day }}" 
+                    {% if day in existing_days %}checked{% endif %}>
+                    {{ day }}
+                </label>
+            </div>
+        {% endfor %}
+        <button type="submit">Submit Availability</button>
+    </form>
+</body>
+</html>

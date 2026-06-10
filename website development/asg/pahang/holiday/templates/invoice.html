@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Invoice</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+
+        header {
+            background-color: #4682b4;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+        }
+        header nav ul {
+            list-style-type: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        header nav ul li {
+            margin-right: 20px;
+        }
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        header nav ul li a:hover {
+            color: #e0e0e0; /* Lighter color on hover */
+        }
+        
+        .p1 {
+            font-size: 32px;
+            text-align: center;
+            margin: 30px 0;
+            color: #333;
+            font-weight: bold;
+            font-family: 'Lucida Sans', Geneva, Verdana, sans-serif;
+        }
+        
+        /* Invoice section */
+        .section {
+            margin: 30px auto;
+            width: 85%;
+            max-width: 900px;
+        }
+        
+        .booking {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .booking:hover {
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .booking h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #0056b3;
+        }
+
+        .booking p {
+            margin: 5px 0;
+            color: #555;
+        }
+        
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4682b4;
+            color: white;
+            font-size: 16px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #eaf2f8;
+        }
+        
+        /* Button Styling */
+        button {
+            background-color: #4682b4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        button:focus {
+            outline: none;
+        }
+        
+        footer {
+            background-color: midnightblue;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: auto;
+        }
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h2>Go Pahang!</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{% url 'indexstaff' %}">Home</a></li>
+                <li><a href="{% url 'tourstaff' %}">Tours</a></li>
+                <li><a href="{% url 'login' %}">Log In</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <p class="p1">This Is Booking Invoice</p>
+
+    <div class="section">
+        {% for booking in bookings %}
+            <div class="booking">
+                <h3>{{ booking.booking_id }} >> Location: {{ booking.location }}</h3>
+                <p>Name: {{ booking.name }}</p>
+                <p>Email: {{ booking.email }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Booking Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.booking_id }}</td>
+                    <td>{{ booking.booking_date }}</td>
+                    <td>{{ booking.status }}</td>
+                    <td>
+                        <form action="{% url 'update_booking' booking.booking_id %}" method="get" style="display:inline;">
+                            <button type="submit">Update</button>
+                        </form>
+                        <form action="{% url 'delete_booking' booking.booking_id %}" method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Go Pahang! All rights reserved.</p>
+    </footer>
+</body>
+</html>

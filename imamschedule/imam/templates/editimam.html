@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Imam Profile - Waqtu</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f7f5f2;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h2 {
+      color: #5a4e4e;
+      margin-top: 40px;
+      font-size: 26px;
+      text-align: center;
+    }
+
+    form {
+      background-color: #fff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+      max-width: 450px;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #5a4e4e;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #f9f9f9;
+      font-size: 14px;
+      transition: border 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: #5a4e4e;
+      outline: none;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #5a4e4e;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #7a6b6b;
+    }
+
+    .btn-back {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #7c6b57;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+      font-size: 14px;
+    }
+
+    .btn-back:hover {
+      background-color: #a0896e;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h2>Edit Imam Profile</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+    <label for="name">Name</label>
+    <input type="text" name="name" id="name" value="{{ imam.user.first_name }}" required>
+
+    <label for="username">Username</label>
+    <input type="text" name="username" id="username" value="{{ imam.user.username }}" required>
+
+    <label for="password">Password (leave blank to keep current)</label>
+    <input type="password" name="password" id="password">
+
+    <button type="submit">Update Imam</button>
+  </form>
+
+  <a href="{% url 'manageimam' %}" class="btn-back">← Back to Imam List</a>
+
+</body>
+</html>

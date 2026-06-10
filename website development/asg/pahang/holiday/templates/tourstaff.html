@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Destinations</title>
+    <style>
+        html, body {
+        height: 100%;
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f0f5;
+        display: flex;
+        flex-direction: column;
+    }
+
+    header {
+            background-color: #4682b4;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header nav ul {
+            list-style-type: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        header nav ul li {
+            margin-right: 20px;
+        }
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+    .container {
+        padding: 40px;
+        flex: 1;
+    }
+
+    h1 {
+        color:#2d3e50;
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        background-color: white;
+    }
+
+    th, td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    th {
+        background-color: #2d3e50;
+        color: white;
+    }
+
+    tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    .editable {
+        display: inline-block;
+        border-bottom: 1px dashed #4682b4;
+        cursor: pointer;
+        color: #2d3e50;
+        padding: 2px;
+    }
+
+    .editable:hover {
+        background-color: #fafafa;
+    }
+
+    .edit-form {
+        display: none;
+        margin-top: 10px;
+    }
+
+    .edit-form input {
+        padding: 8px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        width: 80%;
+    }
+
+    .edit-form button {
+        padding: 8px 15px;
+        background-color: #4682b4;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .edit-form button:hover {
+        background-color: #366999;
+    }
+
+    /* Button styling */
+    .button-container {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .button-container button {
+        padding: 10px 25px;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .create-button {
+        background-color: #28a745;
+    }
+
+    .create-button:hover {
+        background-color: #218838;
+    }
+
+    .history-button {
+        background-color: #007bff;
+    }
+
+    .history-button:hover {
+        background-color: #0056b3;
+    }
+
+    /* Footer styling */
+    footer {
+        background-color: midnightblue;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: auto;
+        font-size: 14px;
+    }
+
+    footer p {
+        margin: 0;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+        header nav ul li {
+            margin-right: 10px;
+        }
+
+        .button-container {
+            flex-direction: column;
+            gap: 15px;
+        }
+    }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <h2>Go Pahang!</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{% url 'indexstaff' %}">Home</a></li>
+                <li><a href="{% url 'tourstaff' %}">Tours</a></li>
+                <li><a href="{% url 'login' %}">Log In</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1>List Of Tours</h1>
+
+        <table>
+            <tr>
+                <th>Tour ID</th>
+                <th>Destination ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+            {% for tour in tours %}
+            <tr id="tour-row-{{ tour.tour_id }}">
+                <td>{{ tour.tour_id }}</td>
+                <td>{{ tour.destination_id }}</td>
+                <td>{{ tour.name }}</td>
+                <td>{{ tour.price }}</td>
+                <td>{{ tour.start_date }}</td>
+                <td>{{ tour.end_date }}</td>
+                <td>
+                    <span class="editable" onclick="editDescription('{{ tour.tour_id }}', '{{ tour.description }}')">
+                        {{ tour.description }}
+                    </span>
+                    <form class="edit-form" id="edit-form-{{ tour.tour_id }}" action="{% url 'update_tour' tour.tour_id %}" method="POST">
+                        {% csrf_token %}
+                        <input type="text" name="description" id="description-{{ tour.tour_id }}" value="{{ tour.description }}">
+                        <button type="submit">Save</button>
+                    </form>
+                </td>
+                <td>
+                    <form action="{% url 'delete_tour' tour.tour_id %}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this tour?');">
+                        {% csrf_token %}
+                        <button type="submit" class="button" onclick="disableEdit('{{ tour.tour_id }}')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <!-- Button container for Create New Tour and History -->
+        <div class="button-container">
+            <form action="{% url 'add_tour' %}" method="get">
+                <button type="submit" class="create-button">Create New Tour</button>
+            </form>
+            <form action="{% url 'invoice' %}" method="get">
+                <button type="submit" class="history-button">History</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Go Pahang! All rights reserved.</p>
+    </footer>
+
+    <script>
+        function editDescription(tourId, description) {
+            // Show the edit form and focus on the input field
+            const form = document.getElementById('edit-form-' + tourId);
+            form.style.display = 'block';
+            document.getElementById('description-' + tourId).focus();
+        }
+
+        function disableEdit(tourId) {
+            // Hide the editable text and the edit form after deletion
+            const editable = document.querySelector(`span[onclick="editDescription('${tourId}', '');"]`);
+            if (editable) {
+                editable.style.display = 'none'; // Hide the editable description
+            }
+            const form = document.getElementById('edit-form-' + tourId);
+            if (form) {
+                form.style.display = 'none'; // Hide the edit form
+            }
+        }
+    </script>
+
+</body>
+</html>

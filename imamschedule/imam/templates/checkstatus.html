@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Leave Application Status</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f9f9f9; 
+            padding: 0px; 
+            margin: 0px;
+        }
+        header {
+            background-color: #5a4e4e;
+            padding: 15px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .logo img {
+            width: 100px; 
+            height: auto;
+        }
+.back-button {
+            position: absolute;
+            left: 20px;
+            display: flex;
+            align-items:center;
+        }
+
+        .back-button a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            background-color: #a49292;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .back-button a:hover {
+            background-color: #8b7b7b;
+        }
+        .back-button img.back-icon {
+            width: 30px; /* adjust size as needed */
+            height: 30px;
+            margin-right: 5px;
+        }
+
+        h2 { text-align: center; color: #5a4e4e; }
+        table { 
+            width: 80%; 
+            margin: 20px auto; 
+            border-collapse: collapse; 
+            background-color: #fff; 
+            box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+        }
+        th, td { 
+            border: 1px solid #ddd; 
+            padding: 12px; 
+            text-align: center; 
+        }
+        th { 
+            background-color: #b19a9a; 
+            color: white; 
+        }
+        tr:hover { background-color: #f1f1f1; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="back-button">
+        <a href="{% url 'imamhomepage' %}">
+            <img src="{% static 'back-button.png' %}" alt="Back" class="back-icon">
+        </a>
+    </div>
+        <div class="logo">
+        <img src="{% static 'waqtu-logo.png' %}" alt="Logo">
+    </div>
+    </header>
+    <h2>Your Leave Application Status</h2>
+    <table>
+        <tr>
+            <th>Leave Type</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Status</th>
+        </tr>
+        {% for leave in leave_requests %}
+        <tr>
+            <td>{{ leave.leave.leave_type }}</td>
+            <td>{{ leave.start_date }}</td>
+            <td>{{ leave.end_date }}</td>
+            <td>{{ leave.status }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No leave requests found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

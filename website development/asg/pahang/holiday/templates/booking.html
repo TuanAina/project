@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Page</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Link to external CSS if needed -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #4682b4;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        nav ul {
+            list-style-type: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li {
+            margin: 0;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        nav ul li a:hover {
+            color: #e0e0e0; /* Lighter color on hover */
+        }
+        .container {
+            width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            background: #f0f4f8;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            background-color: midnightblue;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: grey;
+        }
+        .history {
+            background-color: white;
+            color: black;
+            border: 1px solid black;
+        }
+        .history:hover {
+            background-color: green;
+            color: white;
+        }
+        .message {
+            margin-bottom: 20px;
+            color: green;
+            font-weight: bold;
+        }
+        footer {
+            background-color: midnightblue;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: auto;
+        }
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <h2>Go Pahang!</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'tours' %}">Tours</a></li>
+                <li><a href="{% url 'login' %}">Log In</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Booking Form -->
+    <div class="container">
+        <!-- Display success or error messages -->
+        {% if message %}
+        <div class="message">{{ message }}</div>
+        {% endif %}
+
+        <form id="bookingForm" action="{% url 'booking' %}" method="POST">
+            {% csrf_token %}
+        
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required placeholder="Enter your Name">
+        
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required placeholder="Enter your Email">
+        
+            <label for="location">Location:</label>
+            <input type="text" id="location" name="location" required placeholder="Enter your location">
+        
+            <label for="booking_date">Booking Date:</label>
+            <input type="date" id="booking_date" name="booking_date" required>
+        
+            <label for="status">Booking Status:</label>
+            <select id="status" name="status" required>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+        
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" rows="4" placeholder="Any special requests..."></textarea>
+        
+            <div class="button-group">
+                <button type="submit">Submit Booking</button>
+            </div>
+        </form>
+    </div>
+        <!-- Display the submitted booking details -->
+        {% if submitted_booking %}
+        <div class="container">
+            <h2>Booking Summary</h2>
+            <p><strong>Name:</strong> {{ submitted_booking.name }}</p>
+            <p><strong>Email:</strong> {{ submitted_booking.email }}</p>
+            <p><strong>Location:</strong> {{ submitted_booking.location }}</p>
+            <p><strong>Booking Date:</strong> {{ submitted_booking.booking_date }}</p>
+            <p><strong>Status:</strong> {{ submitted_booking.status }}</p>
+        </div>
+        {% endif %}
+    
+    <!-- Footer -->
+    <footer>
+        <p>© 2024 Go Pahang! All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

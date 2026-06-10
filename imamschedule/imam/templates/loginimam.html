@@ -1,0 +1,217 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Waqtu Login - Imam</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #c4bcbc, #e0dede);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 850px;
+            height: 480px;
+            display: flex;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .left {
+            width: 50%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #f5f5f5;
+        }
+
+        .left h3 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #4a4a4a;
+            font-weight: 600;
+        }
+
+        .toggle-btns {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .toggle-btns button {
+            width: 48%;
+            padding: 10px 0;
+            background-color: #e0dcdc;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btns .active,
+        .toggle-btns button:hover {
+            background-color: #7a6b6b;
+            color: #fff;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            background-color: #eee;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .forgot {
+            text-align: right;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .forgot a {
+            color: #7a6b6b;
+            text-decoration: none;
+        }
+
+        .forgot a:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #5c4f4f;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #3f3636;
+        }
+
+        .jemaah {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .jemaah a {
+            color: #5c4f4f;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .jemaah a:hover {
+            color: #7a6b6b;
+            text-decoration: underline;
+        }
+
+        .messages {
+            color: red;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .right {
+            width: 50%;
+            background-color: #ffffff;
+            padding: 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right h2 {
+            color: #5a4e4e;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .right p {
+            font-size: 14px;
+            color: #5a4e4e;
+            margin-bottom: 25px;
+        }
+
+        .right img {
+            max-width: 230px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left">
+            <h3>LOGIN AS :</h3>
+            <div class="toggle-btns">
+                <button onclick="location.href='{% url 'login' %}'">ADMIN</button>
+                <button class="active">IMAM</button>
+            </div>
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'loginimam' %}">
+                {% csrf_token %}
+                <div class="input-group">
+                    <label>User ID</label>
+                    <input type="text" name="no_id" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required>
+                </div>
+                <button type="submit" class="login-btn">LOGIN</button>
+                <div class="jemaah">
+                    <a href="{% url 'signupimam' %}">Don't Have Account? SIGN UP</a>
+                </div>
+            </form>
+        </div>
+        <div class="right">
+            <h2>WELCOME TO WAQTU!</h2>
+            <p>Your reliable scheduling companion for better mosque management.</p>
+            <img src="{% static 'imam.png' %}" alt="Imam Illustration">
+        </div>
+    </div>
+</body>
+</html>

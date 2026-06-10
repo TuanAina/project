@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login Page</title>
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to right, #B0C4DE, #4682b4);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: rgba(70, 130, 180, 0.9);
+            border-bottom: 2px solid #ddd;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: aliceblue;
+        }
+
+        .login-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px; 
+            border-radius: 15px; 
+            width: 400px; 
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            text-align: center; 
+        }
+
+        h2 {
+            margin-bottom: 20px; 
+            font-size: 24px; 
+            color: #4682b4; 
+        }
+
+        .input-group {
+            margin-bottom: 15px; 
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #333; 
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 18px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #4682b4; 
+            outline: none; 
+        }
+
+        .actions {
+            margin-top: 20px; 
+        }
+
+        button {
+            padding: 12px 30px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s; 
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .signup-link {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .signup-link a {
+            color: #007bff;
+            text-decoration: none;
+            transition: color 0.3s; 
+        }
+
+        .signup-link a:hover {
+            color: #0056b3; 
+            text-decoration: underline;
+        }
+
+        .message-container {
+            margin-top: 20px; 
+        }
+
+        .error-message {
+            background-color: #f8d7da; 
+            color: #721c24; 
+            border: 1px solid #f5c6cb; 
+            border-radius: 5px;
+            padding: 10px; 
+            margin-bottom: 15px; 
+            font-weight: bold;
+            text-align: center; 
+        }
+
+        .success-message {
+            background-color: #d4edda; 
+            color: #155724; 
+            border: 1px solid #c3e6cb; 
+            border-radius: 5px;
+            padding: 10px; 
+            font-weight: bold;
+            text-align: center; 
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Go Pahang!</div>
+    </header>
+    <div class="login-container">
+        <h2>Login</h2>
+        <div class="message-container">
+            {% if messages %}
+                <ul>
+                    {% for message in messages %}
+                        <li class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="input-group">
+                <label for="cust_name">Username</label>
+                <input type="text" id="cust_name" name="cust_name" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="actions">
+                <button type="submit">Login</button>
+            </div>
+            <p class="signup-link">Don't have an account? <a href="{% url 'signup' %}">Sign up here</a></p>
+            <p class="signup-link">Are you an Organiser? <a href="{% url 'indexstaff' %}">Click Here.</a></p>
+        </form>
+    </div>
+</body>
+</html>

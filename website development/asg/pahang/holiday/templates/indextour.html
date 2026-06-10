@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organisers Section</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        /* Transparent header */
+        header {
+            position: fixed;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 15px 20px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        header .logo {
+            float: left;
+        }
+
+        header nav {
+            float: right;
+        }
+
+        header nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        header nav ul li {
+            margin-right: 20px;
+        }
+
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        header nav ul li a:hover {
+            color: #ffcc00;
+        }
+
+        /* Hero section */
+        .hero {
+            position: relative;
+            background: url('/static/media/tioman-island-pahang.webp') no-repeat center center/cover;
+            height: 80vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 24px;
+            text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Organisers container */
+        .organiser-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 50px auto; /* Add margin to separate from hero */
+            width: 90%;
+            max-width: 1200px;
+            z-index: 1;
+        }
+
+        .organiser-box {
+            background-color: rgba(255, 255, 255, 0.9); /* Slightly translucent */
+            padding: 30px;
+            border-radius: 15px;
+            width: 45%;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .organiser-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .organiser-box h2 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .organiser-box p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* View button styles */
+        .view-btn {
+            background: linear-gradient(to right, midnightblue, skyblue);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .view-btn:hover {
+            background: midnightblue;
+            transform: scale(1.05);
+        }
+
+        /* Footer styles */
+        footer {
+            background-color: #002b5c;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h2>Go Pahang</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{% url 'indexstaff' %}">Home</a></li>
+                <li><a href="{% url 'login' %}">Log In</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Manage Your Tours with Ease</h1>
+            <p>Explore and manage all tour activities in Pahang</p>
+        </div>
+    </section>
+
+    <!-- Organisers Section -->
+    <div class="organiser-container">
+        <!-- First Container -->
+        <div class="organiser-box">
+            <h2>View Booking History</h2>
+            <p>Access reports and history of booking from all your customers.</p>
+            <button class="view-btn"><a href="{%url 'invoice'%}" style="color: white;">View Reports</button>
+        </div>
+
+        <!-- Second Container -->
+        <div class="organiser-box">
+            <h2>Manage Tour Listings</h2>
+            <p>Update or manage your tour listings. Add new destinations or modify existing tours.</p>
+            <button class="view-btn"><a href="{%url 'tourstaff'%}" style="color: white">Manage Listings</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Go Pahang. All rights reserved.</p>
+    </footer>

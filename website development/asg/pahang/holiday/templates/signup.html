@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sign Up Page</title>
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: ghostwhite;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: #4682b4;
+            border-bottom: 2px solid #ddd;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: aliceblue;
+        }
+
+        .main-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            padding-top: 80px; /* Adjusts for header height */
+        }
+
+        .signup-container {
+            background-color: #B0C4DE;
+            padding: 40px;
+            border-radius: 10px;
+            width: 700px; /* Set width of signup form */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px; /* More space under the heading */
+        }
+
+        .input-group {
+            margin-bottom: 20px; /* Increase spacing between fields */
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 18px; /* Larger labels */
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 12px; /* Increase padding for input fields */
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 18px; /* Larger text for input fields */
+        }
+
+        .message-container {
+            margin-bottom: 20px; /* Spacing for messages */
+            padding: 10px; /* Padding around message */
+            border-radius: 5px; /* Rounded corners */
+            text-align: center; /* Center the text */
+        }
+
+        .error-message {
+            background-color: #f8d7da; /* Light red background */
+            color: #721c24; /* Dark red text */
+            border: 1px solid #f5c6cb; /* Border color */
+        }
+
+        .success-message {
+            background-color: #d4edda; /* Light green background */
+            color: #155724; /* Dark green text */
+            border: 1px solid #c3e6cb; /* Border color */
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 20px; /* Increase space above the button */
+        }
+
+        button {
+            padding: 12px 30px; /* Larger button */
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px; /* Larger text on the button */
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px; /* Increase spacing */
+            font-size: 16px; /* Slightly larger text for login link */
+        }
+
+        .login-link a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Go Pahang!</div>
+    </header>
+    <div class="main-content">
+        <div class="signup-container">
+            <form action="{% url 'signup' %}" method="POST" enctype="multipart/form-data" class="signup-form">
+                {% csrf_token %}
+                <div class="message-container">
+                    {% if message %}
+                        <p class="{% if error %}error-message{% else %}success-message{% endif %}">{{ message }}</p>
+                    {% endif %}
+                </div>
+                <div class="input-group">
+                    <label for="cust_name">Name</label>
+                    <input type="text" id="cust_name" name="cust_name" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="input-group">
+                    <label for="phone_number">Phone Number</label>
+                    <input type="text" id="phone_number" name="phone_number" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="actions">
+                    <button type="submit">Sign Up</button>
+                </div>
+                <p class="login-link">Already have an account? <a href="{% url 'login' %}">Log in here</a></p>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

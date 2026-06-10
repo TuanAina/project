@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Tour</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e9ecef; /* Light gray background */
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px; /* Increased padding */
+            border-radius: 8px; /* More rounded corners */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Slightly stronger shadow */
+        }
+        h2 {
+            text-align: center;
+            color: #343a40; /* Darker text color */
+            margin-bottom: 20px; /* Space below the heading */
+        }
+        input, button {
+            width: 100%;
+            padding: 12px; /* More padding for comfort */
+            margin: 10px 0; /* Increased margin */
+            border-radius: 5px; /* Rounded corners for input fields */
+            border: 1px solid #ced4da; /* Light gray border */
+            font-size: 16px; /* Larger font size for better readability */
+        }
+        button {
+            background-color: #007bff; /* Primary blue color */
+            color: white;
+            border: none;
+            transition: background-color 0.3s; /* Smooth transition */
+        }
+        button:hover {
+            background-color: #0056b3; /* Darker blue on hover */
+        }
+        /* Style for cancel button */
+        .cancel-button {
+            background-color: #6c757d; /* Secondary gray color */
+            margin-top: 10px; /* Space above the cancel button */
+        }
+        .cancel-button:hover {
+            background-color: #5a6268; /* Darker gray on hover */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Add New Tour</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Create Tour</button>
+        </form>
+        <form action="{% url 'tourstaff' %}" method="get">
+            <button type="submit" class="cancel-button">Cancel</button>
+    </div>
+
+</body>
+</html>

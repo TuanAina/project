@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Availability Report</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 0px;
+      color: #333;
+    }
+    header {
+            background-color: #5a4e4e;
+            padding: 15px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .logo img {
+            width: 100px; 
+            height: auto;
+        }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 25px;
+      font-size: 1.6rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 14px;
+      text-align: center;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    th {
+      background: linear-gradient(90deg, #34495e 0%, #2c3e50 100%);
+      color: white;
+      font-weight: 600;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+    .button-section {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .btn {
+      display: inline-block;
+      background: #34495e;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin: 10px;
+      transition: background 0.3s;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .btn:hover {
+      background: #2c3e50;
+    }
+    .btn-back {
+      background: #a1887f;
+    }
+    .btn-back:hover {
+      background: #8d6e63;
+    }
+    @media(max-width: 768px) {
+      table {
+        font-size: 0.9rem;
+      }
+      header {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    </div>
+        <div class="logo">
+        <img src="{% static 'waqtu-logo.png' %}" alt="Logo">
+    </div>
+    </header>
+  <div class="container">
+    <h2>Imam Availability Report</h2>
+
+    <div class="button-section">
+  <form method="get">
+    <label for="day">Filter by Day:</label>
+    <select name="day" id="day">
+      <option value="">-- All Days --</option>
+      {% for day in days_of_week %}
+        <option value="{{ day }}" {% if day == selected_day %}selected{% endif %}>{{ day }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn">Filter</button>
+  </form>
+</div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Imam</th>
+          <th>Day</th>
+          <th>Available</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for availability in availabilities %}
+        <tr>
+          <td>{{ availability.imam.user.first_name }}</td>
+          <td>{{ availability.day }}</td>
+          <td>{{ availability.is_available|yesno:"Yes,No" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3">No availability data found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="button-section">
+      <a href="{% url 'export_availability_excel' %}" class="btn">Export to Excel</a>
+      <button type="button" onclick="window.print()" class="btn">Print</button>
+    </div>
+  </div>
+  <div class="button-section">
+  <a href="{% url 'report_dashboard' %}" class="btn btn-back">Back to Dashboard</a>
+  </div>
+</body>
+</html>

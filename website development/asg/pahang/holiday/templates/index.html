@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourism Website</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        header {
+            background-color: #4682b4;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header nav ul {
+            list-style-type: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        header nav ul li {
+            margin-right: 20px;
+        }
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+        .wrapper {
+            width: 100%;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 50px;
+        }
+        .wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .content {
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            position: absolute;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            opacity: 1;
+            transition: opacity 0.6s;
+        }
+
+        .content h1 {
+            font-size: 45px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .content p {
+            font-size: 19px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .hero {
+            height: 100vh;
+            background: url('/static/media/places-to-visit-in-pahang.webp') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Overlay for Hero section */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* Dark overlay */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 50px;
+            font-weight: bold;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        /* Text to welcoming Pahang */
+        .content-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            background-color: #f8f8f8;
+        }
+
+        .text-content {
+            text-align: center;
+            align-items: center;
+            width: 50%;
+            padding-right: 30px;
+        }
+
+        .text-content h1 {
+            font-size: 36px;
+            color: navy;
+            margin-bottom: 20px;
+        }
+
+        .text-content p {
+            font-family: sans-serif;
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        /* Image Pahang */
+        .content-section img {
+            width: 40%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 10px; /* Optional: To round the corners of the image */
+        }
+
+        /* Styling the YouTube video container */
+        .video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* Aspect ratio 16:9 */
+    height: 0;
+    max-width: 100%; /* Allow the video to take up the full width of the parent container */
+    width: 100%; /* Make the video fill the container width */
+    margin: 0 auto; /* Center the video */
+    background: #000;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Adjusts to fill the video container */
+    height: 100%; /* Maintain the aspect ratio */
+    border: 0;
+}
+
+        section {
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .destination img {
+            width: 100%; /* Make the image responsive */
+            height: auto; /* Maintain aspect ratio */
+            border-radius: 10px; /* Optional: To round the corners of the image */
+            margin-bottom: 10px; /* Space between the image and text */
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .destination{
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .destination:hover{
+            transform: scale(1.05);
+        }
+
+        button {
+            background-color: grey;
+            border: none;
+            color: white;
+            align-items: center;
+            padding: 16px 32px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            border-color: midnightblue;
+            transition-duration: 0.4s;
+            margin-top: 20px; /* Space above the button */
+        }
+
+        .button1 {
+            background-color: midnightblue; 
+            color: white; 
+        }
+
+        .button1:hover {
+            background-color: grey;
+            color: black;
+        }
+
+        footer {
+            background-color: midnightblue;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px; /* Space above the footer */
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center; /* Center the button */
+            margin: 40px 0; /* Space around the button */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <h2>Go Pahang!</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{%url 'index'%}">Home</a></li>
+                <li><a href="{%url 'tours'%}">Tours</a></li>
+                <li><a href="{%url 'signup'%}">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>See Things Differently</h1>
+            <p>Experience the beauty of Pahang Darul Makmur</p>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <!--Text Content -->
+        <div class="text-content">
+            <h1>Welcome to Pahang</h1>
+            <p>Pahang is a jewel in Malaysia’s crown, where breathtaking landscapes meet rich cultural experiences. </p>
+
+            <p>Whether you're seeking adventure, relaxation, or a glimpse into the diverse heritage of the region, Pahang promises an unforgettable journey that leaves a lasting impression on every traveler.</p>
+
+            <p>Whether it’s getting a feel for our vibrant cultural cities, embarking on a coastal adventure, it’s time to experience Pahang differently.</p>
+        </div>
+
+        <img src="/static/media/pulau-tioman.jpg" alt="Pulau Tioman">
+    </div>
+
+    <div class="container">
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/qZRc_YB-Mcc?si=QjOUczP4TuMeZdfL&autoplay=1&mute=1" title="Pahang" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <section>
+        <h2>Discover Pahang's Beautiful Destinations</h2>
+        <div class="grid-container">
+            <div class="destination">
+                <img src="/static/media/cameron.webp" alt="Cameron Highlands">
+                <h3>Cameron Highlands</h3>
+                <p>Enjoy the cool climate and breathtaking scenery of Cameron Highlands.</p>
+            </div>
+            <div class="destination">
+                <img src="/static/media/GettyImages-1153079360-e1726477387943.webp" alt="Cherating Beach">
+                <h3>Genting Skyworlds</h3>
+                <p>this theme park offers a unique blend of thrilling rides, immersive experiences, and stunning views of the surrounding mountains</p>
+            </div>
+            <div class="destination">
+                <img src="/static/media/tioman-island-pahang.webp" alt="Tioman Island">
+                <h3>Tioman Island</h3>
+                <p>Experience the crystal clear waters and vibrant coral reefs of Tioman Island.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="button-container">
+        <button class="button1"><a href="{%url 'tours'%}" style="color: white;">Explore More</button>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Go Pahang! All rights reserved.</p>
+    </footer>
+</body>
+</html>

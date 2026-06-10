@@ -1,0 +1,197 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Homepage - Waqtu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e4dede;
+            padding: 0px;
+            margin: 0px;
+        }
+        header {
+            background-color: #5a4e4e;
+            padding: 15px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .back-button {
+            position: absolute;
+            left: 20px;
+            display: flex;
+            align-items:center;
+        }
+
+        .back-button a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            background-color: #a49292;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .back-button a:hover {
+            background-color: #8b7b7b;
+        }
+        .back-button img.back-icon {
+            width: 30px; /* adjust size as needed */
+            height: 30px;
+            margin-right: 5px;
+        }
+        .logo img {
+            width: 100px; 
+            height: auto;
+        }
+        h2, h3 {
+        text-align: center;
+        color: #5a4e4e;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 80%;
+        margin: 0 auto 30px auto;
+        border-collapse: collapse;
+        background-color: #fff;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #b19a9a;
+        color: #fff;
+        font-size: 16px;
+    }
+
+    form {
+        width: 400px;
+        margin: 0 auto;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+        color: #5a4e4e;
+    }
+
+    input[type="date"],
+    input[type="time"],
+    select {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        margin-top: 15px;
+        width: 100%;
+        padding: 10px;
+        background-color: #5a4e4e;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    button:hover {
+        background-color: #a49292;
+    }
+
+    a {
+        text-decoration: none;
+        color: #5a4e4e;
+        background-color: #ddd;
+        padding: 5px 10px;
+        border-radius: 4px;
+    }
+
+    a:hover {
+        background-color: #b19a9a;
+        color: white;
+    }
+    
+</style>
+</head>
+<body>
+    <header>
+        <div class="back-button">
+        <a href="{% url 'adminhomepage' %}">
+            <img src="{% static 'back-button.png' %}" alt="Back" class="back-icon">
+        </a>
+    </div>
+        <div class="logo">
+        <img src="{% static 'waqtu-logo.png' %}" alt="Logo">
+    </div>
+    </header>
+<h2>Manage Schedules</h2>
+<table>
+        <tr>
+            <th>ID</th>
+            <th>Imam</th>
+            <th>Date</th>
+            <th>Prayer</th>
+            <th>Actions</th>
+        </tr>
+        {% for schedule in schedules %}
+        <tr>
+            <td>{{ schedule.schedule_id }}</td>
+            <td>{{ schedule.imam.user.first_name }}</td>
+            <td>{{ schedule.date }}</td>
+            <td>{{ schedule.prayer }}</td>
+            <td>
+                <a href="{% url 'deleteschedule' schedule.schedule_id %}" class="btn">Delete</a>
+            </td>
+        </tr>
+    {% empty %}
+    <tr><td colspan="5">No schedule found.</td></tr>
+    {% endfor %}
+</table>
+
+<h3>Add New Schedule</h3>
+<form method="POST">
+    {% csrf_token %}
+    <label>Imam:</label>
+    <select name="imam_no_id" required>
+        {% for imam in imams %}
+        <option value="{{ imam.no_id }}">{{ imam.user.first_name }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Date:</label>
+    <input type="date" name="date" required><br><br>
+
+    <label>Prayer:</label>
+            <select name="prayer" required>
+                <option value="SUBUH">Subuh</option>
+                <option value="ZUHUR">Zuhur</option>
+                <option value="ASAR">Asar</option>
+                <option value="MAGHRIB">Maghrib</option>
+                <option value="ISYA">Isya'</option>
+            </select>
+
+    <button type="submit">Add Schedule</button>
+</form>
+</body>

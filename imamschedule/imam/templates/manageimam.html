@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Imam Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e4dede;
+            margin: 0;
+        }
+        header {
+            background-color: #5a4e4e;
+            padding: 15px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+        }
+        .back-button {
+            position: absolute;
+            left: 20px;
+        }
+        .back-button a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            background-color: #a49292;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        .back-button a:hover {
+            background-color: #8b7b7b;
+        }
+        .back-button img.back-icon {
+            width: 30px;
+            height: 30px;
+            margin-right: 5px;
+        }
+        .logo img {
+            width: 100px;
+            height: auto;
+        }
+        h2, h3 {
+            text-align: center;
+            color: #5a4e4e;
+        }
+        .messages {
+            width: 80%;
+            margin: 10px auto;
+            text-align: center;
+            color: green;
+        }
+        form {
+            width: 400px;
+            margin: 0 auto 30px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.2);
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        button {
+            margin-top: 12px;
+            padding: 5px 15px;
+            background-color: #5a4e4e;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #a49292;
+        }
+        .button-section {
+            width: 80%;
+            margin: 20px auto;
+            text-align: right;
+        }
+        .button-section button {
+            padding: 8px 16px;
+            background-color: #5a4e4e;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .button-section button:hover {
+            background-color: #a49292;
+        }
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #b19a9a;
+            color: white;
+        }
+        .btn {
+            padding: 5px 10px;
+            background-color: #5a4e4e;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #a49292;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="back-button">
+            <a href="{% url 'adminhomepage' %}">
+                <img src="{% static 'back-button.png' %}" alt="Back" class="back-icon">
+            </a>
+        </div>
+        <div class="logo">
+            <img src="{% static 'waqtu-logo.png' %}" alt="Logo">
+        </div>
+    </header>
+
+    <h2>Manage Imam Profiles</h2>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <table>
+        <tr>
+            <th>No IC</th>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Actions</th>
+        </tr>
+        {% for imam in imams %}
+        <tr>
+            <td>{{ imam.no_id }}</td>
+            <td>{{ imam.user.first_name }}</td>
+            <td>{{ imam.user.username }}</td>
+            <td>
+                <a href="{% url 'editimam' imam.no_id %}" class="btn">Edit</a>
+                <a href="{% url 'deleteimam' imam.no_id %}" class="btn">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No Imam profiles available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="button-section">
+        <button onclick="toggleForm()">Add New Imam</button>
+    </div>
+
+    <div id="addImamForm" style="display: none; margin-top: 20px;">
+        <h3>Add Imam</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <label>No IC:</label>
+            <input type="text" name="no_id" required>
+
+            <label>Name:</label>
+            <input type="text" name="name" required>
+
+            <button type="submit">Add Imam</button>
+        </form>
+    </div>
+
+    <hr style="width:80%; margin: 30px auto; border: 1px solid #ccc;">
+
+    <script>
+        function toggleForm() {
+            var form = document.getElementById("addImamForm");
+            form.style.display = (form.style.display === "none") ? "block" : "none";
+        }
+    </script>
+</body>
+</html>

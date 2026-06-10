@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>All Bookings</title>
+    <style>
+        header {
+            background-color: #5a4e4e;
+            padding: 15px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .logo img {
+            width: 100px; 
+            height: auto;
+        }
+.back-button {
+            position: absolute;
+            left: 20px;
+            display: flex;
+            align-items:center;
+        }
+
+        .back-button a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            background-color: #a49292;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .back-button a:hover {
+            background-color: #8b7b7b;
+        }
+        .back-button img.back-icon {
+            width: 30px; /* adjust size as needed */
+            height: 30px;
+            margin-right: 5px;
+        }
+
+        body { font-family: Arial, sans-serif; background-color: #f3f3f3; padding: 0px; margin:0px; }
+        h2 { text-align: center; color: #5a4e4e; margin-bottom: 30px; }
+        table {
+            width: 90%; margin: 0 auto; border-collapse: collapse;
+            background-color: #fff; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px; text-align: center; border-bottom: 1px solid #ddd;
+        }
+        th { background-color: #a49292; color: white; }
+        tr:hover { background-color: #f1f1f1; }
+        .status-approved { color: green; font-weight: bold; }
+        .status-rejected { color: red; font-weight: bold; }
+        .status-pending { color: orange; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="back-button">
+        <a href="{% url 'adminhomepage' %}">
+            <img src="{% static 'back-button.png' %}" alt="Back" class="back-icon">
+        </a>
+    </div>
+        <div class="logo">
+        <img src="{% static 'waqtu-logo.png' %}" alt="Logo">
+    </div>
+    </header>
+
+<h2>All Booking Requests</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Booking ID</th>
+            <th>Imam</th>
+            <th>Congregation Name</th>
+            <th>Day</th>
+            <th>Time</th>
+            <th>Venue</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.booking_id }}</td>
+            <td>{{ booking.imam.user.first_name }}</td>
+            <td>{{ booking.congregation_name }}</td>
+            <td>{{ booking.available_day }}</td>
+            <td>{{ booking.book_time }}</td>
+            <td>{{ booking.venue }}</td>
+            <td>
+                <span class="status-{{ booking.status|lower }}">
+                    {{ booking.status }}
+                </span>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">No bookings found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>

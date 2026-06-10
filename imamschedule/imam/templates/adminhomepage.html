@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Homepage - Waqtu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-image: url("{% static 'masjidsendayan.png' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 0;
+        }
+
+        header {
+            width: 100%;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #5a4e4e;
+            color: #fff;
+            z-index: 1;
+        }
+
+        .logo img {
+            width: 120px;
+            height: auto;
+        }
+
+        nav.nav-links {
+    margin-left: auto;
+    display: flex;
+    gap: 20px;
+}
+
+nav.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav.nav-links a:hover {
+    color: #d9cfcf;
+}
+
+        h2 {
+            margin-top: 30px;
+            color: #fff;
+            z-index: 1;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 1000px;
+            width: 90%;
+            margin: 40px auto;
+            padding: 0 20px;
+            z-index: 1;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-7px) scale(1.02);
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .card a {
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 16px;
+            display: block;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 22px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+    <div class="logo">
+        <img src="{% static 'waqtu-logo.png' %}" alt="Logo">
+    </div>
+    <nav class="nav-links">
+        <a href="{% url 'logout' %}">Log Out</a>
+    </nav>
+</header>
+
+    <h2>Welcome, Mosque Admin!</h2>
+
+    <div class="card-container">
+        <div class="card">
+            <a href="{% url 'manageimam' %}">Manage Imam Profile</a>
+        </div>
+        <div class="card">
+            <a href="{% url 'manageschedule' %}">Manage Schedule</a>
+        </div>
+        <div class="card">
+            <a href="{% url 'viewavailability' %}">View Imam Availability</a>
+        </div>
+        <div class="card">
+            <a href="{% url 'approverequest' %}">Approve Leave Request</a>
+        </div>
+        <div class="card">
+            <a href="{% url 'admin_view_bookings' %}">View Booking Session Status</a>
+        </div>
+        <div class="card">
+            <a href="{% url 'report_dashboard' %}">Generate Report</a>
+        </div>
+    </div>
+</body>
+</html>
